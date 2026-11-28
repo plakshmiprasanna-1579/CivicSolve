@@ -1,4 +1,5 @@
 "use strict";
+const API_BASE_URL = "http://127.0.0.1:5000/";
 
 /* =========================================================
    CIVICSOLVE — FRONTEND APPLICATION
@@ -489,7 +490,7 @@ function initializeAIAnalysis() {
         try {
 
             const response = await fetch(
-                "http://127.0.0.1:5000/api/ai/analyze",
+                API_BASE_URL + "api/ai/analyze",
                 {
                     method: "POST",
                     headers: {
@@ -699,7 +700,7 @@ async function initializeReportForm() {
             showFormMessage("Submitting your report...", false);
 
             const response = await fetch(
-                "http://127.0.0.1:5000/api/problems",
+                API_BASE_URL + "api/problems",
                 {
                     method: "POST",
                     headers: {
@@ -803,7 +804,7 @@ async function submitVote(problemId) {
 
     try {
         const response = await fetch(
-            `http://127.0.0.1:5000/api/problems/${problemId}/vote`,
+            `${API_BASE_URL}api/problems/${problemId}/vote`,
             {
                 method: "POST",
                 headers: {
@@ -1095,7 +1096,7 @@ async function loadProblemsFromAPI() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:5000/api/problems"
+            API_BASE_URL + "api/problems"
         );
 
         const result = await response.json();
@@ -1197,7 +1198,7 @@ function initializeAuthPage() {
 
     if (!authForm) return;
 
-    const API_BASE_URL = "http://127.0.0.1:5000/api";
+    const AUTH_API_URL = API_BASE_URL + "api";
 
     function displayMessage(message, isError = false) {
         authMessage.textContent = message;
@@ -1267,7 +1268,7 @@ function initializeAuthPage() {
 
         try {
             const response = await fetch(
-                API_BASE_URL + endpoint,
+                AUTH_API_URL + endpoint,
                 {
                     method: "POST",
                     headers: {
@@ -1348,7 +1349,7 @@ async function initializeProblemDetailsPage() {
     try {
 
         const response = await fetch(
-            `http://127.0.0.1:5000/api/problems/${problemId}`
+            `${API_BASE_URL}api/problems/${problemId}`
         );
 
         const result = await response.json();
@@ -1424,7 +1425,7 @@ async function loadProblemComments(problemId) {
     try {
 
         const response = await fetch(
-            `http://127.0.0.1:5000/api/problems/${problemId}/comments`
+            `${API_BASE_URL}api/problems/${problemId}/comments`
         );
 
         const result = await response.json();
@@ -1486,7 +1487,7 @@ function initializeCommentForm(problemId) {
         try {
 
             const response = await fetch(
-                `http://127.0.0.1:5000/api/problems/${problemId}/comments`,
+                `${API_BASE_URL}api/problems/${problemId}/comments`,
                 {
                     method: "POST",
                     headers: {
@@ -1528,7 +1529,7 @@ async function loadProblemSolutions(problemId) {
     try {
 
         const response = await fetch(
-            `http://127.0.0.1:5000/api/problems/${problemId}/solutions`
+            `${API_BASE_URL}api/problems/${problemId}/solutions`
         );
 
         const result = await response.json();
@@ -1590,7 +1591,7 @@ function initializeSolutionForm(problemId) {
         try {
 
             const response = await fetch(
-                `http://127.0.0.1:5000/api/problems/${problemId}/solutions`,
+                `${API_BASE_URL}api/problems/${problemId}/solutions`,
                 {
                     method: "POST",
                     headers: {
