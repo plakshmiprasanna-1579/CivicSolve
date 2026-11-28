@@ -8,7 +8,7 @@ import textwrap
 # CIVICSOLVE ADMIN PANEL
 # =====================================================
 
-API_URL = "http://127.0.0.1:5000"
+API_URL = "https://civicsolve-backend-ix6c.onrender.com"
 
 st.set_page_config(
     page_title="CivicSolve Admin",
