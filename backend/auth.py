@@ -184,6 +184,7 @@ def register_user(name, email, password):
 # 7. Login user
 # -------------------------------
 
+
 def login_user(email, password):
 
     if not isinstance(email, str) or not isinstance(password, str):
@@ -214,20 +215,25 @@ def login_user(email, password):
     ):
         raise ValueError("Invalid email or password.")
 
-        admin_email = os.getenv("ADMIN_EMAIL", "").strip().lower()
+    # Check the admin email from Render environment
+    admin_email = os.getenv("ADMIN_EMAIL", "").strip().lower()
 
     if admin_email and email == admin_email:
+
         connection = get_db_connection()
+
         try:
             connection.execute(
                 "UPDATE users SET role = 'admin' WHERE email = ?",
                 (email,)
             )
             connection.commit()
+
         finally:
             connection.close()
 
         role = "admin"
+
     else:
         role = user["role"]
 
@@ -246,7 +252,6 @@ def login_user(email, password):
         "token_type": "Bearer",
         "expires_in": JWT_EXPIRATION_HOURS * 60 * 60
     }
-
 
 # -------------------------------
 # 8. Authentication testing
