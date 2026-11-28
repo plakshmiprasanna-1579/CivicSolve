@@ -214,11 +214,28 @@ def login_user(email, password):
     ):
         raise ValueError("Invalid email or password.")
 
+        admin_email = os.getenv("ADMIN_EMAIL", "").strip().lower()
+
+    if admin_email and email == admin_email:
+        connection = get_db_connection()
+        try:
+            connection.execute(
+                "UPDATE users SET role = 'admin' WHERE email = ?",
+                (email,)
+            )
+            connection.commit()
+        finally:
+            connection.close()
+
+        role = "admin"
+    else:
+        role = user["role"]
+
     user_data = {
         "user_id": user["user_id"],
         "name": user["name"],
         "email": user["email"],
-        "role": user["role"]
+        "role": role
     }
 
     access_token = create_access_token(user_data)
