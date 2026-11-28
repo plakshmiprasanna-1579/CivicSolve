@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge Details | CivicSolve</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body data-page="problem">
+
+<header class="site-header">
+    <div class="container nav-container">
+
+        <a href="home.html" class="brand">
+            <span class="brand-mark">C</span>
+            <span class="brand-name">civic<span>solve</span></span>
+        </a>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="home.html" class="nav-link">Home</a>
+            <a href="explore.html" class="nav-link">Explore Challenges</a>
+            <a href="report.html" class="nav-link">Report a Problem</a>
+            <a href="login.html" class="nav-link">Login</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="detail-section">
+
+    <div class="container">
+
+        <p class="breadcrumb">
+            <a href="explore.html">Explore Challenges</a>
+            / Challenge Details
+        </p>
+
+        <!-- Problem information -->
+
+        <article id="problemDetails" class="detail-card">
+            Loading problem details...
+        </article>
+
+        <div class="discussion-grid">
+
+            <!-- Comments section -->
+
+            <section class="detail-card">
+
+                <h2>Community Comments</h2>
+
+                <div id="commentsList">
+                    Loading comments...
+                </div>
+
+                <form id="commentForm" class="discussion-form">
+
+                    <label for="commentText">
+                        Add a Comment
+                    </label>
+
+                    <textarea
+                        id="commentText"
+                        rows="3"
+                        maxlength="1000"
+                        required
+                        placeholder="Share your thoughts...">
+                    </textarea>
+
+                    <button
+                        type="submit"
+                        class="button button-primary">
+                        Post Comment
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Solutions section -->
+
+            <section class="detail-card">
+
+                <h2>Suggested Solutions</h2>
+
+                <div id="solutionsList">
+                    Loading solutions...
+                </div>
+
+                <form id="solutionForm" class="discussion-form">
+
+                    <label for="solutionText">
+                        Suggest a Solution
+                    </label>
+
+                    <textarea
+                        id="solutionText"
+                        rows="3"
+                        maxlength="1500"
+                        required
+                        placeholder="Suggest a practical solution...">
+                    </textarea>
+
+                    <button
+                        type="submit"
+                        class="button button-primary">
+                        Submit Solution
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-bottom">
+        <span>© 2026 CivicSolve</span>
+    </div>
+</footer>
+
+</body>
+</html>

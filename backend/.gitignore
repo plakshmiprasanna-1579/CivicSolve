@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+
+# Environment variables and secrets
+.env
+
+# SQLite database
+civicsolve.db
+*.db
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Uploaded files
+uploads/*
+!uploads/.gitkeep

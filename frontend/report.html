@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Report a community challenge on CivicSolve and help bring attention to issues that matter.">
+
+    <title>Report a Problem | CivicSolve</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body data-page="report">
+
+<header class="site-header">
+    <div class="container nav-container">
+
+        <a href="home.html" class="brand" aria-label="CivicSolve home">
+            <span class="brand-mark">C</span>
+            <span class="brand-name">civic<span>solve</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="home.html" class="nav-link">Home</a>
+            <a href="explore.html" class="nav-link">Explore Challenges</a>
+            <a href="report.html" class="nav-link active">Report a Problem</a>
+            <a href="report.html" class="button button-primary nav-cta">
+                Make a Difference <span>↗</span>
+            </a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <section class="page-banner">
+        <div class="container">
+
+            <div class="breadcrumb">
+                <a href="home.html">Home</a>
+                <span>/</span>
+                <span>Report a Problem</span>
+            </div>
+
+            <div class="page-banner-grid">
+                <div>
+                    <span class="section-kicker">MAKE YOUR VOICE COUNT</span>
+
+                    <h1>Every improvement<br>starts with <span>a report.</span></h1>
+
+                    <p>
+                        Tell us about a challenge in your community.
+                        A clear report helps people understand the issue
+                        and explore possible solutions.
+                    </p>
+                </div>
+
+                <div class="banner-side-note">
+                    <span class="banner-note-icon">✳</span>
+                    <strong>Your perspective matters.</strong>
+
+                    <p>
+                        Share accurate information, respect others
+                        and avoid posting private or sensitive details.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="container form-layout">
+
+            <div class="form-main">
+
+                <div class="form-heading">
+                    <span class="section-kicker">NEW COMMUNITY REPORT</span>
+                    <h2>Tell us what needs attention.</h2>
+
+                    <p>
+                        Complete the fields below. Required fields are marked
+                        with an asterisk (*).
+                    </p>
+                </div>
+
+                <form id="problemForm" class="report-form">
+
+                    <!-- Problem Title -->
+
+                    <div class="form-group">
+
+                        <label for="problemTitle">
+                            Problem title <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="problemTitle"
+                            name="title"
+                            placeholder="e.g. Waste accumulation near the public park"
+                            minlength="5"
+                            maxlength="100"
+                            required
+                        >
+
+                        <div class="field-meta">
+                            <span>Use a clear, specific title.</span>
+                            <span id="titleCount">0 / 100</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Problem Description -->
+
+                    <div class="form-group">
+
+                        <label for="description">
+                            Describe the problem <span class="required">*</span>
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="6"
+                            placeholder="Explain what is happening, how it affects the community, and any useful context..."
+                            minlength="20"
+                            maxlength="1500"
+                            required
+                        ></textarea>
+
+                        <div class="field-meta">
+                            <span>Be factual and respectful.</span>
+                            <span id="descriptionCount">0 / 1500</span>
+                        </div>
+
+                    </div>
+
+                    <!-- CivicSolve AI Assistant -->
+
+                    <div class="form-group ai-analysis-section">
+
+                        <div class="form-notice">
+                            <span class="notice-icon">✦</span>
+
+                            <p>
+                                <strong>CivicSolve AI Assistant</strong><br>
+                                Get an AI-generated category, summary
+                                and practical suggestions for your report.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="analyzeProblemBtn"
+                            class="button button-outline"
+                        >
+                            ✦ Analyze with AI
+                        </button>
+
+                        <div
+                            id="aiAnalysisResult"
+                            class="form-message"
+                            role="status"
+                            aria-live="polite"
+                            hidden
+                        ></div>
+
+                    </div>
+
+                    <!-- Category and Location -->
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="category">
+                                Category <span class="required">*</span>
+                            </label>
+
+                            <select id="category" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="Education">Education</option>
+                                <option value="Environment">Environment</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Transportation">Transportation</option>
+                                <option value="Water & Sanitation">Water &amp; Sanitation</option>
+                                <option value="Public Safety">Public Safety</option>
+                                <option value="Community Facilities">Community Facilities</option>
+                                <option value="Other">Other</option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="location">
+                                General location <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="location"
+                                name="location"
+                                placeholder="e.g. College campus, Sector 4"
+                                minlength="2"
+                                maxlength="120"
+                                required
+                            >
+
+                            <span class="field-help">
+                                Do not include a private home address.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Supporting Image -->
+
+                    <div class="form-group">
+
+                        <label for="problemImage">
+                            Supporting image
+                            <span class="optional">(optional)</span>
+                        </label>
+
+                        <label for="problemImage" class="upload-area">
+                            <span class="upload-icon">↑</span>
+                            <strong>Choose an image to upload</strong>
+                            <span>JPG, PNG or WEBP · Maximum 3 MB</span>
+                        </label>
+
+                        <input
+                            type="file"
+                            id="problemImage"
+                            name="image"
+                            accept="image/jpeg,image/png,image/webp"
+                            class="visually-hidden"
+                        >
+
+                        <div id="imagePreview"
+                             class="image-preview"
+                             hidden>
+                        </div>
+
+                    </div>
+
+                    <!-- Privacy Notice -->
+
+                    <div class="form-notice">
+
+                        <span class="notice-icon">i</span>
+
+                        <p>
+                            <strong>Before you submit:</strong>
+                            Share only information relevant to the problem.
+                            Do not upload identifiable people, private documents
+                            or sensitive personal information.
+                        </p>
+
+                    </div>
+
+                    <!-- Form Message -->
+
+                    <div
+                        id="formMessage"
+                        class="form-message"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+                    <!-- Form Actions -->
+
+                    <div class="form-actions">
+
+                        <button type="reset"
+                                class="button button-outline">
+                            Clear Form
+                        </button>
+
+                        <button type="submit"
+                                class="button button-primary button-large">
+                            Submit Problem <span>↗</span>
+                        </button>
+
+                    </div>
+
+                    <p class="demo-note form-demo-note">
+                        Community reports are submitted through the CivicSolve
+                        backend and saved in the shared SQLite database.
+                        Login is required to submit a report.
+                    </p>
+
+                </form>
+
+            </div>
+
+            <!-- Sidebar -->
+
+            <aside class="form-sidebar">
+
+                <div class="sidebar-card sidebar-highlight">
+
+                    <span class="sidebar-icon">✳</span>
+                    <span class="section-kicker">A HELPFUL TIP</span>
+
+                    <h3>Make your report count.</h3>
+
+                    <p>
+                        The more clearly you explain the issue,
+                        the easier it is for others to understand it.
+                    </p>
+
+                </div>
+
+                <div class="sidebar-card">
+
+                    <h3>What makes a good report?</h3>
+
+                    <div class="tip-item">
+                        <span class="tip-check">✓</span>
+                        <div>
+                            <strong>Be specific</strong>
+                            <p>Describe one issue clearly.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-item">
+                        <span class="tip-check">✓</span>
+                        <div>
+                            <strong>Add context</strong>
+                            <p>Explain how the issue affects people.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-item">
+                        <span class="tip-check">✓</span>
+                        <div>
+                            <strong>Choose a category</strong>
+                            <p>Help others find related challenges.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-item">
+                        <span class="tip-check">✓</span>
+                        <div>
+                            <strong>Protect privacy</strong>
+                            <p>Share general locations, not private addresses.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="sidebar-bottom">
+                    <span>Already reported a problem?</span>
+
+                    <a href="explore.html" class="text-link">
+                        Explore challenges <span>→</span>
+                    </a>
+                </div>
+
+            </aside>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer class="site-footer">
+
+    <div class="container footer-content">
+
+        <a href="home.html" class="brand footer-brand">
+            <span class="brand-mark">C</span>
+            <span class="brand-name">civic<span>solve</span></span>
+        </a>
+
+        <p>Small actions. Meaningful change.</p>
+
+        <div class="footer-links">
+            <a href="home.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="report.html">Report</a>
+        </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+        <span>© 2026 CivicSolve · Academic project prototype</span>
+        <span>Designed for communities, built for collaboration.</span>
+    </div>
+
+</footer>
+
+</body>
+</html>

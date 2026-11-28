@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore community challenges, support important issues and discover opportunities to collaborate.">
+
+    <title>Explore Challenges | CivicSolve</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body data-page="explore">
+
+<header class="site-header">
+    <div class="container nav-container">
+
+        <a href="home.html" class="brand" aria-label="CivicSolve home">
+            <span class="brand-mark">C</span>
+            <span class="brand-name">civic<span>solve</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="home.html" class="nav-link">Home</a>
+            <a href="explore.html" class="nav-link active">Explore Challenges</a>
+            <a href="report.html" class="nav-link">Report a Problem</a>
+            <a href="report.html" class="button button-primary nav-cta">
+                Make a Difference <span>↗</span>
+            </a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <section class="page-banner explore-banner">
+        <div class="container">
+
+            <div class="breadcrumb">
+                <a href="home.html">Home</a>
+                <span>/</span>
+                <span>Explore Challenges</span>
+            </div>
+
+            <div class="page-banner-grid">
+                <div>
+                    <span class="section-kicker">DISCOVER WHAT MATTERS</span>
+                    <h1>Better begins<br>when we <span>come together.</span></h1>
+                    <p>
+                        Explore community challenges, find issues that matter
+                        to you and support ideas that can make a difference.
+                    </p>
+
+                    <a href="report.html" class="button button-primary button-large">
+                        Report a Challenge <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="explore-banner-note">
+                    <div class="banner-note-icon">◎</div>
+                    <strong>One community. Many possibilities.</strong>
+                    <p>
+                        Every report creates an opportunity
+                        to understand a problem and explore solutions.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="explore-section">
+        <div class="container">
+
+            <div class="explore-topline">
+                <div>
+                    <span class="section-kicker">COMMUNITY CHALLENGES</span>
+                    <h2>Find an issue worth solving.</h2>
+                    <p>Search, filter and discover reports shared with CivicSolve.</p>
+                </div>
+
+                <div class="result-count">
+                    <span class="result-dot"></span>
+                    <span id="resultCount">0 challenges</span>
+                </div>
+            </div>
+
+            <div class="filter-panel">
+
+                <div class="search-field">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search challenges, keywords or locations..."
+                        aria-label="Search challenges"
+                    >
+                </div>
+
+                <div class="filter-controls">
+
+                    <div class="filter-field">
+                        <label for="categoryFilter">Category</label>
+                        <select id="categoryFilter">
+                            <option value="all">All categories</option>
+                            <option value="Education">Education</option>
+                            <option value="Environment">Environment</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Water & Sanitation">Water &amp; Sanitation</option>
+                            <option value="Public Safety">Public Safety</option>
+                            <option value="Community Facilities">Community Facilities</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="statusFilter">Status</label>
+                        <select id="statusFilter">
+                            <option value="all">All statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="sortFilter">Sort by</label>
+                        <select id="sortFilter">
+                            <option value="newest">Newest first</option>
+                            <option value="votes">Most supported</option>
+                            <option value="oldest">Oldest first</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="clearFilters" class="button button-outline clear-button">
+                        Reset
+                    </button>
+
+                </div>
+            </div>
+
+            <div id="challengeGrid" class="challenge-grid"
+                 aria-live="polite"></div>
+
+            <div id="emptyState" class="empty-state" hidden>
+                <div class="empty-icon">⌕</div>
+                <h3>No challenges found</h3>
+                <p>
+                    Try a different search term or change your filters.
+                </p>
+                <button type="button" id="emptyReset"
+                        class="button button-primary">
+                    Clear filters
+                </button>
+            </div>
+
+            <div class="explore-bottom-cta">
+                <div>
+                    <span class="section-kicker">HAVE NOTICED SOMETHING?</span>
+                    <h3>Your observation could help your community.</h3>
+                    <p>Share a challenge and invite others to explore solutions.</p>
+                </div>
+
+                <a href="report.html" class="button button-primary button-large">
+                    Report a Problem <span>↗</span>
+                </a>
+            </div>
+
+            <p class="demo-note explore-demo-note">
+                Demonstration content may be included. This prototype stores
+                reports and votes in the current browser, not in a shared
+                community database.
+            </p>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-content">
+        <a href="home.html" class="brand footer-brand">
+            <span class="brand-mark">C</span>
+            <span class="brand-name">civic<span>solve</span></span>
+        </a>
+
+        <p>Small actions. Meaningful change.</p>
+
+        <div class="footer-links">
+            <a href="home.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="report.html">Report</a>
+        </div>
+    </div>
+
+    <div class="container footer-bottom">
+        <span>© 2026 CivicSolve · Academic project prototype</span>
+        <span>Designed for communities, built for collaboration.</span>
+    </div>
+</footer>
+
+</body>
+</html>
