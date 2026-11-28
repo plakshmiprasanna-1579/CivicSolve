@@ -1,4 +1,6 @@
 
+import os
+
 from flask import Flask, jsonify, request, g
 from flask_cors import CORS
 from dotenv import load_dotenv
@@ -13,6 +15,7 @@ from collaboration_routes import collaboration_bp
 from admin_routes import admin_bp
 from ai_routes import ai_bp
 
+
 load_dotenv()
 
 
@@ -22,14 +25,30 @@ def create_app():
 
     app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
+    # Allowed frontend origins
+    allowed_origins = [
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ]
+
+    # Add deployed frontend URL from environment
+    frontend_origin = os.getenv("FRONTEND_ORIGIN")
+
+    if frontend_origin:
+        frontend_origins = [
+            origin.strip().rstrip("/")
+            for origin in frontend_origin.split(",")
+            if origin.strip()
+        ]
+
+        allowed_origins.extend(frontend_origins)
+
     CORS(
         app,
-        origins=[
-            "http://127.0.0.1:5500",
-            "http://localhost:5500"
-        ]
+        origins=allowed_origins
     )
 
+    # Create database tables
     create_tables()
 
     # Register API blueprints
@@ -147,9 +166,11 @@ def create_app():
     return app
 
 
-if __name__ == "__main__":
+# Create Flask app for Gunicorn / deployment
+app = create_app()
 
-    app = create_app()
+
+if __name__ == "__main__":
 
     app.run(
         host="127.0.0.1",
